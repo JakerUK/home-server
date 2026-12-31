@@ -1,0 +1,9 @@
+# This repo is public. Only the files listed here can be committed,
+# so passwords, films and photos never end up in it.
+*
+!.gitignore
+!.gitattributes
+!CLAUDE.md
+!LICENSE
+!README.md
+!setup.sh
