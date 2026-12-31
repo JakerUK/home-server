@@ -25,6 +25,18 @@ If the installer says it cannot see the disk or mentions "RST", change the SATA 
 
 The old PC can now sit by the router with no screen or keyboard.
 
+### Optional: record the install on your main computer
+
+The installer can be driven over the network, so OBS records it from your main computer.
+
+1. Start the old PC from the stick (network cable in) and continue until the screen shows an IP address.
+2. On the old PC, open **Help** (top right) and choose **Help on SSH access**. It shows the command and a temporary password.
+3. On the main computer, run that command in PowerShell or Terminal, for example `ssh installer@192.168.1.50`, and enter the password.
+4. Start OBS and do the rest of the install in that window. Only the steps before this need a phone camera.
+5. After the reboot, run `ssh-keygen -R 192.168.1.50` (your IP). The installed system has a new identity, and without this your computer refuses to connect.
+
+Hide the temporary password in the recording.
+
 ## 3. Run the setup (main computer)
 
 In PowerShell or Terminal, in the folder holding `setup.sh`, replacing `you` and the IP address:
