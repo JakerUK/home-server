@@ -4,6 +4,7 @@ Follow the steps in order. No experience needed. At the end you have:
 
 - **Jellyfin**: your films and shows, like Netflix.
 - **Immich**: your photos, like Google Photos.
+- **Kavita**: your books, like a Kindle.
 - **Tailscale**: a private way to reach both when you're away from home.
 
 ## Before you start
@@ -88,28 +89,42 @@ The server can now sit by your router with no screen or keyboard.
 2. Press **Getting Started** and make your account.
 3. To back up your phone: install the **Immich** app and enter the same address.
 
-## Step 7: Add films and shows (your computer)
+## Step 7: Set up Kavita for books (your web browser)
+
+1. Go to `http://192.168.1.50:5000` and make your account.
+2. Open your name (top right) > **Settings** > **Libraries** > **Add Library**. Name it `Books`, type **Book**, **Next**. Press **Choose a folder**, type `/books`, **Select**, **Next**, **Save**.
+
+## Step 8: Add films, shows and books (your computer)
 
 1. Open File Explorer, click the address bar, type `\\192.168.1.50\media` and press Enter.
    (Mac: Finder > Go > Connect to Server > `smb://192.168.1.50/media`)
 2. Sign in with your username and the **SMB password**.
-3. Copy your files into **Films** or **Shows**, named exactly like this so posters and descriptions appear:
+3. Copy your files into **Films**, **Shows** or **Books**, named exactly like this so posters and descriptions appear. Each book needs its own folder:
 
         Films\Arrival (2016)\Arrival (2016).mkv
         Shows\Gossip Girl\Season 01\Gossip Girl S01E01.mkv
+        Books\Dracula\Dracula.epub
 
-4. In Jellyfin: **Dashboard** > **Scan All Libraries**.
+4. In Jellyfin: **Dashboard** > **Scan All Libraries**. In Kavita, a new book shows up after **Scan** in the library's **...** menu.
 
-## Step 8: Watch away from home
+Free books are on [Project Gutenberg](https://www.gutenberg.org) and [Standard Ebooks](https://standardebooks.org). Choose **EPUB** when you can: the text fits your screen. PDF also works, but its pages stay fixed and look small on a phone.
 
-**You:** install [Tailscale](https://tailscale.com/download) on your phone or laptop and sign in with the same account. Then use the **Away from home** address from step 4.
+Open a book to read it. **Kavita remembers your page by itself**, on every device.
+
+To turn pages like a Kindle (EPUB only, once): open a book, press the menu button (top left) > **Reader Settings**, switch **Tap Pagination** on, set **Layout Mode** to **1 Column**, then **Save to Default Profile**. Now tap the right side of the screen for the next page. PDFs have arrow buttons at the top.
+
+To have it like an app, open the Kavita address on your phone and choose **Add to Home Screen**.
+
+## Step 9: Watch and read away from home
+
+**You:** install [Tailscale](https://tailscale.com/download) on your phone or laptop and sign in with the same account. Then use the **Away from home** address from step 4. It ends in `:8096` for films, `:2283` for photos and `:5000` for books.
 
 **Someone else:**
 
 1. On the [Tailscale machines page](https://login.tailscale.com/admin/machines), press **...** next to `server` > **Share** and send them the link.
 2. On the same menu, choose **Disable key expiry** so the server never signs itself out.
 3. They install Tailscale on their laptop, sign in with **their own** account and open your link.
-4. In Jellyfin: **Dashboard** > **Users**, make them an account.
+4. In Jellyfin: **Dashboard** > **Users**, make them an account. For books, also add one in Kavita under **Settings** > **Users**.
 5. They open the **Away from home** address in their browser.
 
 Test it on your phone with Wi-Fi off before asking them. Away from home, your internet **upload** speed is the limit: about 10 Mbps suits one HD stream.
